@@ -1349,7 +1349,6 @@ abstract class JeepneyDesign extends JeepneyAudio {
         drawFts(g);
     }
 
-    // ---------------------------------------------------------------- minimap: route progress + radar of what is ahead
     // ---------------------------------------------------------------- end-of-day ledger
     void drawLedger(Graphics2D g) {
         int px = W / 2 + 288, py = 120, pw = W - px - 8, ph = 372;

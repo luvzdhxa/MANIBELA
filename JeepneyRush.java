@@ -104,14 +104,11 @@ public class JeepneyRush extends JeepneyLogin {
         evs.clear();
         terms.clear();
         evT = 16 + rnd.nextDouble() * 10;
-        termT = mode == Mode.ENDLESS ? 26 + rnd.nextDouble() * 12 : 1e9;   // other modes: the route ends at a terminal
+        termT = 26 + rnd.nextDouble() * 12;
         evSirenT = 0;
         hangPrompt = null;
         discGiven = 0;
         expensesHit = false;
-        lap = 0;
-        termLap = -1;
-        lastPos = 0;
         fts.clear();
         flyers.clear();
         java.util.Arrays.fill(seats, null);
@@ -791,7 +788,7 @@ public class JeepneyRush extends JeepneyLogin {
         updateRequests(dt);
         updateVehicle(dt);
         updateRadio(dt);
-        updateRoute(dt);
+        updateExpenses(dt);
 
         // ---- payment starts by itself right after the passenger is seated
         if (autoPayRider != null) {
@@ -1023,11 +1020,7 @@ public class JeepneyRush extends JeepneyLogin {
         return payRider.disc == 1 ? "Estudyante po ako, may discount. " : payRider.disc == 2 ? "Senior citizen po ako, may discount. " : "PWD po ako, may discount. ";
     }
 
-    double routeKm() { return mode == Mode.STORY ? lvKm(CHAPS[chap].lvl) : mode == Mode.RUSH ? lvKm(30) : lvKm(level); }
-
-    double routeLen() { return routeKm() * KM_PX; }
-
-    void updateRoute(double dt) {
+    void updateExpenses(double dt) {
         if (hasExpenses()) {
             int need = expensesTotal();
             if (!expensesHit && money >= need) {
@@ -1039,24 +1032,6 @@ public class JeepneyRush extends JeepneyLogin {
             } else if (expensesHit && money < need - 15) {
                 expensesHit = false;
             }
-        }
-        if (mode == Mode.ENDLESS) return;
-        double len = routeLen();
-        int lapNow = (int) (scroll / len);
-        double pos = (scroll % len) / len;
-        if (lapNow == lap) {
-            for (int i = 0; i < LANDMARK.length - 1; i++) {
-                double f = (i + 1.0) / LANDMARK.length;
-                if (lastPos < f && pos >= f) floatText(jx, JEEP_Y - 120, LANDMARK[i], new Color(190, 235, 255));
-            }
-        }
-        lastPos = pos;
-        if (pos > 0.92 && termLap != lap && terms.isEmpty() && spawnTerminal(-230)) termLap = lap;   // the route ends at a terminal
-        if (lapNow > lap) {
-            lap = lapNow;
-            say("Narating mo ang dulo ng ruta! Biyahe #" + (lap + 1) + " na.");
-            floatText(jx, JEEP_Y - 100, "Biyahe #" + (lap + 1), new Color(255, 225, 100));
-            sfx(1);
         }
     }
 

@@ -235,11 +235,7 @@ abstract class JeepneyData extends JPanel implements ActionListener, KeyListener
     // Students, senior citizens and PWD pay 20% less. The fare on the card is the regular one: work out the discount.
     static final String[] DISC_SHORT = {"", "ST", "SC", "PWD"};
 
-    // ================================================================ route progress (minimap)
-    static final double KM_PX = 9000;                  // how many pixels of road make one kilometre
-    static final String[] LANDMARK = {"Hall", "Palengke", "Eskwela", "Simbahan", "Plaza", "TERMINAL"};
-    int lap, termLap = -1;
-    double lastPos;
+    static final double KM_PX = 9000;                  // how many pixels of road make one kilometre (used for the distance stats)
 
     // ================================================================ road events
     // BAHA (flood): slow down or the engine dies.     ROADWORKS: one lane is closed, change lane.
