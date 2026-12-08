@@ -1,3 +1,0 @@
-
-
-enum Mode { SCHOOL, ENDLESS, RUSH, STORY }
